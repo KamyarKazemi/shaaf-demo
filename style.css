@@ -13,9 +13,12 @@
   --radius-md: 16px;
 
   --max-width: 1200px;
-
   --transition: 0.3s ease;
 }
+
+/* ========================= */
+/* RESET */
+/* ========================= */
 
 *,
 *::before,
@@ -47,12 +50,14 @@ body {
   min-height: 100vh;
 }
 
+/* ========================= */
+/* HEADER */
+/* ========================= */
+
 .header {
   position: sticky;
   top: 20px;
   z-index: 1000;
-
-  /* margin-top: 20px; */
   padding: 14px 24px;
 
   backdrop-filter: blur(20px);
@@ -155,22 +160,222 @@ body {
   box-shadow: 0 18px 45px rgba(108, 99, 255, 0.5);
 }
 
-.main {
-  flex: 1;
-  margin-top: 60px;
+/* ========================= */
+/* MOBILE MENU */
+/* ========================= */
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  z-index: 1100;
 }
 
-/* .hero {
-  min-height: 80vh;
-} */
+.menu-toggle span {
+  width: 24px;
+  height: 3px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+.menu-toggle.active span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle.active span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* ========================= */
+/* MAIN */
+/* ========================= */
+
+.main {
+  flex: 1;
+  margin-top: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+}
+
+/* ========================= */
+/* HERO */
+/* ========================= */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.hero-content h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.hero-content p {
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 30px;
+  max-width: 550px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 12px 28px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: white;
+}
+
+.primary-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(108, 99, 255, 0.4);
+}
+
+.secondary-btn {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--text-primary);
+}
+
+.secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hero-image img {
+  width: 100%;
+  border-radius: var(--radius-xl);
+  transition: transform 0.6s ease;
+}
+
+.hero-image img:hover {
+  transform: scale(1.05);
+}
+
+/* ========================= */
+/* SECTION BLOCK */
+/* ========================= */
+
+.section-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.section-image img {
+  width: 100%;
+  border-radius: var(--radius-xl);
+  transition: 0.6s ease;
+}
+
+.section-image img:hover {
+  transform: scale(1.04);
+}
+
+.section-text h2 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+.section-text p {
+  color: var(--text-muted);
+  line-height: 1.9;
+  max-width: 500px;
+}
+
+/* ========================= */
+/* CENTERED IMAGE VARIANT */
+/* ========================= */
+
+.section-block.centered-block {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+  gap: 40px;
+}
+
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+
+.image-wrapper img {
+  width: 100%;
+  display: block;
+  border-radius: var(--radius-xl);
+  transition: transform 0.6s ease;
+}
+
+.image-wrapper:hover img {
+  transform: scale(1.05);
+}
+
+.image-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(
+    to top,
+    rgba(15, 15, 20, 0.85),
+    rgba(15, 15, 20, 0.5),
+    rgba(15, 15, 20, 0)
+  );
+  pointer-events: none;
+}
+
+.centered-text {
+  max-width: 700px;
+}
+
+/* ========================= */
+/* SCROLL REVEAL */
+/* ========================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================= */
+/* FOOTER */
+/* ========================= */
 
 .footer {
   margin: 60px 0 20px;
   padding: 50px 35px;
-
   backdrop-filter: blur(20px);
   background: var(--glass-bg);
-
   border-radius: var(--radius-xl);
 
   box-shadow:
@@ -234,31 +439,15 @@ body {
   border-top: 1px solid var(--glass-border);
 }
 
-.menu-toggle {
-  display: none;
-  flex-direction: column;
-  gap: 6px;
-  cursor: pointer;
-  z-index: 1100;
-}
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
 
-.menu-toggle span {
-  width: 24px;
-  height: 3px;
-  background: var(--text-primary);
-  border-radius: 2px;
-  transition: var(--transition);
-}
-
-/* Animate to X */
-.menu-toggle.active span:nth-child(1) {
-  transform: translateY(9px) rotate(45deg);
-}
-.menu-toggle.active span:nth-child(2) {
-  opacity: 0;
-}
-.menu-toggle.active span:nth-child(3) {
-  transform: translateY(-9px) rotate(-45deg);
+@media (max-width: 1024px) {
+  .hero,
+  .section-block {
+    gap: 40px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -271,25 +460,19 @@ body {
     top: calc(100% + 15px);
     right: 0;
     width: 100%;
-
     flex-direction: column;
     gap: 20px;
-
     padding: 25px;
-
     background: rgba(20, 20, 25, 0.85);
     backdrop-filter: blur(25px);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-xl);
-
     box-shadow:
       0 20px 60px rgba(0, 0, 0, 0.6),
       inset 0 0 30px rgba(255, 255, 255, 0.03);
-
     opacity: 0;
     transform: translateY(-10px) scale(0.98);
     pointer-events: none;
-
     transition:
       opacity 0.35s ease,
       transform 0.35s ease;
@@ -301,20 +484,25 @@ body {
     pointer-events: auto;
   }
 
-  .nav span {
-    font-size: 0.95rem;
-    padding: 8px 0;
-  }
-
-  .nav span::after {
-    bottom: -4px;
-  }
-
   .cta {
     display: none;
   }
 
+  .hero,
+  .section-block {
+    grid-template-columns: 1fr;
+  }
+
+  .main {
+    gap: 80px;
+  }
+
   .footer {
     padding: 35px 20px;
+  }
+
+  .hero-content p,
+  .section-text p {
+    max-width: 100%;
   }
 }
